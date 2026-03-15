@@ -6,10 +6,16 @@ import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
 import { Construct } from 'constructs';
 import * as path from 'path';
+import * as sqs from 'aws-cdk-lib/aws-sqs'
 
 export class QuestionGeneratorApiStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
     super(scope, id, props);
+    
+    // SQS Queue create panra line idhu dhaan:
+    const queue = new sqs.Queue(this, 'QuestionsGeneratorApiQueue', {
+    visibilityTimeout: cdk.Duration.seconds(300)
+});
 
     // Users Table
     const usersTable = new dynamodb.Table(this, 'UsersTable', {
